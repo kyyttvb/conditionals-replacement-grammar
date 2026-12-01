@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals Beyond IF & WILL — B1 / ЄВІ Presentation</title>
+<link rel="icon" type="image/png" href="favicon.png">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and scrollbar styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Slide transition animations */
+        .slide {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px) scale(0.99);
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Soft ambient gradient orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            opacity: 0.45;
+            z-index: 0;
+            transition: background 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+
+        /* Custom thin scrollbar for mobile/small viewports inside slides */
+        .slide-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .slide-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col relative selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Dynamic Ambient Background Orbs -->
+    <div id="orb-1" class="bg-orb w-[500px] h-[500px] -top-40 -left-32 bg-gradient-to-br from-indigo-300 via-purple-200 to-teal-200"></div>
+    <div id="orb-2" class="bg-orb w-[450px] h-[450px] -bottom-36 -right-24 bg-gradient-to-tr from-teal-200 via-sky-200 to-indigo-200"></div>
+
+    <!-- Top Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-200/70 z-50">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-teal-500 to-violet-500 transition-all duration-300 ease-out" style="width: 8.33%;"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 w-full px-4 sm:px-8 pt-4 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-display font-bold text-sm shadow-sm">
+                IF
+            </div>
+            <div class="hidden sm:flex items-center gap-2">
+                <span class="font-display font-bold text-slate-800 text-sm tracking-tight">Conditionals Beyond IF & WILL</span>
+                <span class="text-slate-300">|</span>
+                <span id="section-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Overview</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <span id="slide-counter" class="text-xs font-semibold text-slate-500 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
+                1 / 12
+            </span>
+            <button id="menu-btn" onclick="toggleDrawer()" class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white/80 hover:bg-white backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-sm transition-all active:scale-95">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <span>Slides</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main id="slide-stage" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-center overflow-hidden">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1: COVER SLIDE -->
+        <!-- ========================================================= -->
+        <section class="slide active w-full h-full flex-col justify-center items-center text-center slide-scroll overflow-y-auto py-4" data-section="Cover" data-theme="indigo">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-indigo-100 shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wide uppercase text-indigo-700">B1 Grammar &bull; ЄВІ Exam Preparation</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+                Conditionals Beyond <br class="hidden sm:block">
+                <span class="bg-gradient-to-r from-indigo-600 via-teal-500 to-violet-600 bg-clip-text text-transparent">IF &amp; WILL</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-600 max-w-2xl mb-10 leading-relaxed">
+                How to replace key words in 0, 1, 2, and 3 Conditionals to sound natural, precise, and ready for the exam.
+            </p>
+
+            <!-- 4 Overview Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full max-w-4xl">
+                <button onclick="goToSlide(2)" class="group text-left p-4 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/80 hover:border-teal-300 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-emerald-500 text-white font-display font-bold text-sm flex items-center justify-center mb-3 shadow-sm">1</div>
+                    <div class="font-display font-bold text-slate-800 text-sm group-hover:text-teal-700 transition-colors">Replacing IF</div>
+                    <div class="text-xs text-slate-500 mt-1">When, Unless, In case, Inversion...</div>
+                </button>
+
+                <button onclick="goToSlide(7)" class="group text-left p-4 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/80 hover:border-indigo-300 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3 shadow-sm">2</div>
+                    <div class="font-display font-bold text-slate-800 text-sm group-hover:text-indigo-700 transition-colors">Replacing WILL</div>
+                    <div class="text-xs text-slate-500 mt-1">1st Conditional: May, Can, Must...</div>
+                </button>
+
+                <button onclick="goToSlide(8)" class="group text-left p-4 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/80 hover:border-rose-300 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-400 to-pink-600 text-white font-display font-bold text-sm flex items-center justify-center mb-3 shadow-sm">3</div>
+                    <div class="font-display font-bold text-slate-800 text-sm group-hover:text-rose-700 transition-colors">Replacing WOULD</div>
+                    <div class="text-xs text-slate-500 mt-1">2nd Conditional: Could, Might, Should</div>
+                </button>
+
+                <button onclick="goToSlide(9)" class="group text-left p-4 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/80 hover:border-amber-300 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white font-display font-bold text-sm flex items-center justify-center mb-3 shadow-sm">4</div>
+                    <div class="font-display font-bold text-slate-800 text-sm group-hover:text-amber-700 transition-colors">Replacing WOULD HAVE</div>
+                    <div class="text-xs text-slate-500 mt-1">3rd Conditional: Could / Might / Should have</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2: QUICK ANCHOR — THE 4 CONDITIONALS MAP -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Quick Anchor" data-theme="indigo">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Quick Anchor</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">The 4 Conditionals Map</h2>
+                <p class="text-sm text-slate-500 mt-1">Review the standard formulas before we start replacing words.</p>
+            </div>
+
+            <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-5">Type</th>
+                                <th class="py-3.5 px-5">Standard Formula</th>
+                                <th class="py-3.5 px-5">Simple Meaning</th>
+                                <th class="py-3.5 px-5">B1 / ЄВІ Example</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr class="hover:bg-teal-50/40 transition-colors">
+                                <td class="py-4 px-5">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800">Type 0</span>
+                                </td>
+                                <td class="py-4 px-5 font-mono text-xs sm:text-sm text-slate-700">
+                                    <span class="font-bold text-teal-700">If</span> + Present Simple, Present Simple
+                                </td>
+                                <td class="py-4 px-5 text-slate-600">Facts, science, always true</td>
+                                <td class="py-4 px-5 text-slate-800 italic">"If you heat water to 100&deg;C, it boils."</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/40 transition-colors">
+                                <td class="py-4 px-5">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 text-blue-800">Type 1</span>
+                                </td>
+                                <td class="py-4 px-5 font-mono text-xs sm:text-sm text-slate-700">
+                                    <span class="font-bold text-blue-700">If</span> + Present Simple, <span class="font-bold text-blue-700">will</span> + V1
+                                </td>
+                                <td class="py-4 px-5 text-slate-600">Real future possibility</td>
+                                <td class="py-4 px-5 text-slate-800 italic">"If she passes the exam, she will enter university."</td>
+                            </tr>
+                            <tr class="hover:bg-rose-50/40 transition-colors">
+                                <td class="py-4 px-5">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">Type 2</span>
+                                </td>
+                                <td class="py-4 px-5 font-mono text-xs sm:text-sm text-slate-700">
+                                    <span class="font-bold text-rose-700">If</span> + Past Simple, <span class="font-bold text-rose-700">would</span> + V1
+                                </td>
+                                <td class="py-4 px-5 text-slate-600">Unreal present or future</td>
+                                <td class="py-4 px-5 text-slate-800 italic">"If I had more time, I would learn a third language."</td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/40 transition-colors">
+                                <td class="py-4 px-5">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">Type 3</span>
+                                </td>
+                                <td class="py-4 px-5 font-mono text-xs sm:text-sm text-slate-700">
+                                    <span class="font-bold text-amber-700">If</span> + Past Perfect, <span class="font-bold text-amber-700">would have</span> + V3
+                                </td>
+                                <td class="py-4 px-5 text-slate-600">Unreal past / regrets</td>
+                                <td class="py-4 px-5 text-slate-800 italic">"If they had booked earlier, they would have saved money."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3: PART 1 — REPLACING "IF": WHEN & UNLESS -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 1: Replacing IF" data-theme="teal">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Part 1 &bull; Replacing "IF"</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Certainty &amp; Negative: WHEN &amp; UNLESS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1: WHEN -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-xl font-extrabold text-teal-700">WHEN</h3>
+                            <div class="flex gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800">Type 0</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800">Type 1</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Use <strong>when</strong> if you are <strong>100% sure</strong> something happens or will happen.</p>
+
+                        <!-- Mini Diagram -->
+                        <div class="grid grid-cols-2 gap-2.5 mb-5">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-center">
+                                <div class="text-xs font-bold text-slate-500 uppercase">IF</div>
+                                <div class="text-sm font-semibold text-slate-700 mt-0.5">Maybe (50%)</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 text-center">
+                                <div class="text-xs font-bold text-teal-700 uppercase">WHEN</div>
+                                <div class="text-sm font-semibold text-teal-900 mt-0.5">100% Sure</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50/80 border-l-4 border-teal-400">
+                            <span class="text-xs font-bold text-teal-700 uppercase block mb-0.5">Type 0</span>
+                            "<strong class="text-teal-700">When</strong> temperatures rise, Arctic ice melts faster."
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50/80 border-l-4 border-blue-400">
+                            <span class="text-xs font-bold text-blue-700 uppercase block mb-0.5">Type 1</span>
+                            "<strong class="text-teal-700">When</strong> the exam finishes, students will receive their results online."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: UNLESS -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-xl font-extrabold text-emerald-700">UNLESS</h3>
+                            <div class="flex gap-1">
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800">0</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800">1</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">2</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-500" title="Rarely used in Type 3">(3)</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Means <strong>"if ... not"</strong>. It already carries a negative meaning.</p>
+
+                        <!-- Grammar Rule Box -->
+                        <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 mb-4">
+                            <div class="text-xs font-bold text-amber-800 uppercase mb-1">Important Grammar Rule</div>
+                            <div class="text-xs sm:text-sm font-semibold text-amber-950">UNLESS + Positive Verb (no double negative!)</div>
+                            <div class="mt-2 flex items-center gap-2 text-xs text-slate-700 bg-white/80 px-2.5 py-1.5 rounded-lg">
+                                <span class="line-through text-rose-500">If you do not register</span>
+                                <span class="font-bold text-slate-400">&rarr;</span>
+                                <span class="font-bold text-emerald-700">Unless you register</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50/80 border-l-4 border-blue-400">
+                            <span class="text-xs font-bold text-blue-700 uppercase block mb-0.5">Type 1</span>
+                            "<strong class="text-emerald-700">Unless</strong> we reduce plastic waste, ocean ecosystems will suffer."
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50/80 border-l-4 border-rose-400">
+                            <span class="text-xs font-bold text-rose-700 uppercase block mb-0.5">Type 2</span>
+                            "She wouldn't accept the job <strong class="text-emerald-700">unless</strong> the company offered remote work."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4: PART 1 — AS LONG AS, PROVIDED THAT, IN CASE -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 1: Replacing IF" data-theme="teal">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Part 1 &bull; Replacing "IF"</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Strict Conditions &amp; Preparation</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1: AS LONG AS / PROVIDED THAT -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-lg sm:text-xl font-extrabold text-teal-700">AS LONG AS / PROVIDED (THAT)</h3>
+                        </div>
+                        <div class="flex gap-1.5 mb-3">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800">Type 0</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800">Type 1</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Type 2</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Means <strong>"only if"</strong> — sets a strict rule, requirement, or agreement. <em>Provided (that)</em> is slightly more formal.</p>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3.5 rounded-xl bg-teal-50/60 border-l-4 border-teal-500">
+                            "You can borrow rare books from the library <strong class="text-teal-700">provided that</strong> you return them within a week."
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-teal-50/60 border-l-4 border-emerald-500">
+                            "We will finish the research on time <strong class="text-emerald-700">as long as</strong> everyone shares their data."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: IN CASE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-lg sm:text-xl font-extrabold text-cyan-700">IN CASE</h3>
+                            <div class="flex gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800">0</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800">1</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">2</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Used to <strong>prepare</strong> for a possible future problem ("because it might happen").</p>
+
+                        <!-- Visual Comparison Schema -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 mb-4 space-y-2.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Timeline Difference</div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm">
+                                <span class="px-2 py-0.5 rounded bg-slate-200 font-bold text-slate-700 w-20 text-center">IF</span>
+                                <span class="text-slate-600">Problem happens <strong>&rarr;</strong> Then you act (AFTER)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm">
+                                <span class="px-2 py-0.5 rounded bg-cyan-600 font-bold text-white w-20 text-center">IN CASE</span>
+                                <span class="text-slate-800 font-medium">You prepare <strong>&rarr;</strong> Problem might happen (BEFORE)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-cyan-50/70 border-l-4 border-cyan-500 text-sm">
+                        "Save a copy of your essay in the cloud <strong class="text-cyan-700">in case</strong> your laptop breaks down."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5: PART 1 — EVEN IF, SUPPOSE, OTHERWISE -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 1: Replacing IF" data-theme="teal">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Part 1 &bull; Replacing "IF"</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Contrast, Imagination &amp; Warning</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1: EVEN IF -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">EVEN IF</h3>
+                        <div class="flex gap-1 mt-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800">0</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">1</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">2</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Strong contrast. Means <strong>"it doesn't matter whether..."</strong> — the result stays the same.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm text-slate-700">
+                        "<strong class="text-teal-700">Even if</strong> the tickets are expensive, many fans will attend the festival."
+                    </div>
+                </div>
+
+                <!-- Card 2: SUPPOSE / SUPPOSING -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-indigo-400 to-violet-500"></div>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">SUPPOSE / SUPPOSING</h3>
+                        <div class="flex gap-1 mt-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">1</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">2</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Used to <strong>imagine a situation</strong>. Very common in questions ("What if...?").</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm text-slate-700">
+                        "<strong class="text-indigo-700">Supposing</strong> you won a grant to study abroad, which country would you choose?"
+                    </div>
+                </div>
+
+                <!-- Card 3: OTHERWISE / OR ELSE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-400 to-rose-500"></div>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">OTHERWISE / OR ELSE</h3>
+                        <div class="flex gap-1 mt-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">1</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">2</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Means <strong>"if not, this bad result will happen"</strong>. Connects two clauses without using <em>if</em>.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm text-slate-700">
+                        "Apply for the scholarship before Friday; <strong class="text-rose-600">otherwise</strong>, you will miss the deadline."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 6: PART 1 — FORMAL INVERSION & WITHOUT (ЄВІ FAVORITES) -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 1: Formal & Exam" data-theme="teal">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Part 1 &bull; Replacing "IF"</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Formal Inversion &amp; WITHOUT</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold shadow-sm">
+                    &#9733; Formal &amp; Exam Style (ЄВІ)
+                </span>
+            </div>
+
+            <!-- 3-Step Inversion Schema -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <!-- Type 1 Inversion -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-blue-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-800">Type 1</span>
+                        <span class="text-[11px] font-mono text-slate-400">Delete IF &rarr; Move SHOULD</span>
+                    </div>
+                    <div class="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg mb-2.5">
+                        SHOULD + Subject + V1
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        "<strong class="text-blue-700">Should</strong> you need more information about the course, please email our office."
+                    </p>
+                </div>
+
+                <!-- Type 2 Inversion -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-rose-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800">Type 2</span>
+                        <span class="text-[11px] font-mono text-slate-400">Delete IF &rarr; Move WERE</span>
+                    </div>
+                    <div class="font-mono text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-lg mb-2.5">
+                        WERE + Subject + to V1 / noun
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 mb-2">
+                        "<strong class="text-rose-700">Were</strong> I in your place, I would choose the international program."
+                    </p>
+                    <div class="text-[11px] bg-rose-50/70 text-rose-800 px-2 py-1 rounded-md border border-rose-100">
+                        <strong>Tip:</strong> "If I were you" = giving advice in Type 2.
+                    </div>
+                </div>
+
+                <!-- Type 3 Inversion -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">Type 3</span>
+                        <span class="text-[11px] font-mono text-slate-400">Delete IF &rarr; Move HAD</span>
+                    </div>
+                    <div class="font-mono text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg mb-2.5">
+                        HAD + Subject + V3
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        "<strong class="text-amber-700">Had</strong> the scientists tested the system earlier, they would have prevented the failure."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bonus Card: WITHOUT / BUT FOR -->
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="sm:w-1/3">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Bonus Structure</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/15">Types 2 &amp; 3</span>
+                    </div>
+                    <div class="font-display font-bold text-base sm:text-lg">WITHOUT / BUT FOR + Noun / -ing</div>
+                </div>
+                <div class="sm:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                        <span class="text-[10px] font-bold uppercase text-rose-300 block mb-0.5">Type 2</span>
+                        "<strong class="text-teal-300">Without</strong> modern satellites, accurate weather forecasts would be impossible."
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                        <span class="text-[10px] font-bold uppercase text-amber-300 block mb-0.5">Type 3</span>
+                        "<strong class="text-teal-300">But for</strong> her support, he wouldn't have completed his degree."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 7: SUMMARY MATRIX — ALL "IF" REPLACEMENTS -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Summary: IF" data-theme="teal">
+            <div class="mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Cheat Sheet</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Summary Matrix: All "IF" Replacements</h2>
+            </div>
+
+            <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-2.5 px-4">Word / Structure</th>
+                                <th class="py-2.5 px-4">Simple Meaning</th>
+                                <th class="py-2.5 px-4">Conditional Types</th>
+                                <th class="py-2.5 px-4">Quick Tip</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">When</td>
+                                <td class="py-2.5 px-4 text-slate-600">100% sure / every time</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800 mr-1">0</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">1</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Not for guesses</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Unless</td>
+                                <td class="py-2.5 px-4 text-slate-600">If ... not</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800 mr-1">0</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] bg-slate-100 text-slate-500">(3)</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Always + positive verb</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">As long as / Provided</td>
+                                <td class="py-2.5 px-4 text-slate-600">Only if (strict rule)</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800 mr-1">0</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">2</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Strong condition</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">In case</td>
+                                <td class="py-2.5 px-4 text-slate-600">To prepare beforehand</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800 mr-1">0</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">2</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Action happens BEFORE</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Even if</td>
+                                <td class="py-2.5 px-4 text-slate-600">Doesn't matter whether</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-teal-100 text-teal-800 mr-1">0</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Shows strong contrast</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Suppose / Supposing</td>
+                                <td class="py-2.5 px-4 text-slate-600">Imagine that...</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Often used in questions</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Otherwise / Or else</td>
+                                <td class="py-2.5 px-4 text-slate-600">If not, then...</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Links two clauses</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Should / Were / Had</td>
+                                <td class="py-2.5 px-4 text-slate-600">Formal Inversion of IF</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">1</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Popular in ЄВІ exams</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="py-2.5 px-4 font-bold text-slate-800">Without / But for</td>
+                                <td class="py-2.5 px-4 text-slate-600">If there were / hadn't been</td>
+                                <td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800 mr-1">2</span><span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">3</span></td>
+                                <td class="py-2.5 px-4 text-slate-500">Followed by Noun / -ing</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 8: PART 2 — REPLACING "WILL" IN 1ST CONDITIONAL -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 2: Replacing WILL" data-theme="blue">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Part 2 &bull; 1st Conditional</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Replacing "WILL"</h2>
+                </div>
+                <div class="font-mono text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2 rounded-xl shadow-sm">
+                    IF + Present Simple, [ Modal / Imperative ]
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 1. MAY / MIGHT -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-blue-700 text-base">MAY / MIGHT</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Possibility</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Maybe — there is a chance.</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If we invest in solar energy, electricity costs <strong class="text-blue-700">might</strong> drop."
+                    </p>
+                </div>
+
+                <!-- 2. CAN / COULD -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-indigo-700 text-base">CAN / COULD</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Ability / Permission</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Allowed, able to, or polite suggestion.</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If you pass the entrance test, you <strong class="text-indigo-700">can</strong> apply to five universities."
+                    </p>
+                </div>
+
+                <!-- 3. MUST / HAVE TO -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-sky-700 text-base">MUST / HAVE TO</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">Rule / Duty</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Strong obligation or strict rule.</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If you visit the historical museum, you <strong class="text-sky-700">must</strong> turn off your camera flash."
+                    </p>
+                </div>
+
+                <!-- 4. SHOULD -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-teal-700 text-base">SHOULD</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">Good Advice</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">It is a good idea / worth doing.</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If you feel stressed before the exam, you <strong class="text-teal-700">should</strong> take short breaks."
+                    </p>
+                </div>
+
+                <!-- 5. IMPERATIVE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-violet-700 text-base">IMPERATIVE</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700">Order / Request</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Direct instruction or warning (no subject).</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If you see a phishing email, <strong class="text-violet-700">do not click</strong> on the link!"
+                    </p>
+                </div>
+
+                <!-- 6. BE GOING TO -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-display font-extrabold text-cyan-700 text-base">BE GOING TO</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700">Planned Result</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Future intention or clear plan.</p>
+                    <p class="text-xs sm:text-sm text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        "If the weather improves tomorrow, the volunteers <strong class="text-cyan-700">are going to</strong> clean the city park."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 9: PART 3 — REPLACING "WOULD" IN 2ND CONDITIONAL -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 3: Replacing WOULD" data-theme="rose">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Part 3 &bull; 2nd Conditional</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Replacing "WOULD"</h2>
+                </div>
+                <div class="font-mono text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-500 to-pink-600 text-white px-4 py-2 rounded-xl shadow-sm">
+                    IF + Past Simple, [ COULD / MIGHT / SHOULD ] + V1
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- COULD -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-rose-400 to-pink-500"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-rose-500 mb-1">Unreal Ability / Possibility</div>
+                        <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-3">COULD</h3>
+                        <p class="text-sm text-slate-600 mb-5">Shows that someone would be <strong>able to</strong> do something in an imaginary situation.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 text-sm text-slate-800">
+                        "If cities built more bike lanes, people <strong class="text-rose-700">could</strong> commute without cars."
+                    </div>
+                </div>
+
+                <!-- MIGHT -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-pink-400 to-fuchsia-500"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-pink-500 mb-1">Unreal Low Chance</div>
+                        <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-3">MIGHT</h3>
+                        <p class="text-sm text-slate-600 mb-5">Shows a <strong>maybe</strong> — the unreal result is possible, but not 100% certain.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-pink-50/60 border border-pink-100 text-sm text-slate-800">
+                        "If the startup received extra funding, it <strong class="text-pink-700">might</strong> launch a new eco-app."
+                    </div>
+                </div>
+
+                <!-- SHOULD -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-fuchsia-400 to-purple-500"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-fuchsia-600 mb-1">Advice / What is Right</div>
+                        <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-3">SHOULD</h3>
+                        <p class="text-sm text-slate-600 mb-3">Stresses <strong>strong advice or duty</strong> in an imaginary situation.</p>
+                        <div class="text-xs bg-slate-50 text-slate-600 p-2.5 rounded-lg border border-slate-200/70 mb-4">
+                            <strong>B1 Note:</strong> In modern English, <em>would</em> is most common with "If I were you", while <em>should</em> highlights duty.
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-fuchsia-50/60 border border-fuchsia-100 text-sm text-slate-800">
+                        "If I were you, I <strong class="text-fuchsia-700">should</strong> focus on reading comprehension first."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 10: PART 4 — REPLACING "WOULD HAVE" IN 3RD CONDITIONAL -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Part 4: Replacing WOULD HAVE" data-theme="amber">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Part 4 &bull; 3rd Conditional</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Replacing "WOULD HAVE"</h2>
+                </div>
+                <div class="font-mono text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2 rounded-xl shadow-sm">
+                    IF + had + V3, [ COULD / MIGHT / SHOULD HAVE ] + V3
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- COULD HAVE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-amber-600 mb-1">Missed Opportunity</div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900 mb-3">COULD HAVE + V3</h3>
+                        <p class="text-sm text-slate-600 mb-5">Past ability or a real chance that was <strong>not used</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100 text-sm text-slate-800">
+                        "If she had practised more, she <strong class="text-amber-700">could have achieved</strong> a higher score."
+                    </div>
+                </div>
+
+                <!-- MIGHT HAVE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-400 to-red-400"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-orange-600 mb-1">Uncertain Past Possibility</div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900 mb-3">MIGHT HAVE + V3</h3>
+                        <p class="text-sm text-slate-600 mb-5">Maybe something would have happened in the past (<strong>low certainty</strong>).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-100 text-sm text-slate-800">
+                        "If the archaeologists had dug deeper, they <strong class="text-orange-700">might have discovered</strong> ancient coins."
+                    </div>
+                </div>
+
+                <!-- SHOULD HAVE -->
+                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-yellow-400 to-amber-500"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-yellow-700 mb-1">Past Regret / Criticism</div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900 mb-3">SHOULD HAVE + V3</h3>
+                        <p class="text-sm text-slate-600 mb-5">Something was the <strong>right thing to do</strong> in the past, but didn't happen.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-yellow-50/70 border border-yellow-200/70 text-sm text-slate-800">
+                        "If you had noticed the mistake in the report, you <strong class="text-yellow-800">should have informed</strong> the manager."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 11: VISUAL SCHEMA — THE MODAL REPLACEMENT SCALE -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Visual Schema" data-theme="violet">
+            <div class="mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Big Picture</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">The Modal Replacement Scale</h2>
+            </div>
+
+            <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden mb-4">
+                <div class="grid grid-cols-4 bg-slate-50/90 border-b border-slate-200/80 text-xs font-bold uppercase tracking-wider text-slate-500 p-3.5">
+                    <div>Meaning / Nuance</div>
+                    <div class="text-blue-700">Type 1 (Real)</div>
+                    <div class="text-rose-700">Type 2 (Unreal Now)</div>
+                    <div class="text-amber-700">Type 3 (Unreal Past)</div>
+                </div>
+
+                <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+                    <!-- Row 1 -->
+                    <div class="grid grid-cols-4 items-center p-3.5 hover:bg-slate-50/50">
+                        <div class="font-semibold text-slate-800">100% Result</div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">will</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">would</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700">would have + V3</span></div>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="grid grid-cols-4 items-center p-3.5 hover:bg-slate-50/50">
+                        <div class="font-semibold text-slate-800">Ability / Chance</div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">can</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">could</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700">could have + V3</span></div>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="grid grid-cols-4 items-center p-3.5 hover:bg-slate-50/50">
+                        <div class="font-semibold text-slate-800">Maybe / Low Chance</div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">may / might</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">might</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700">might have + V3</span></div>
+                    </div>
+                    <!-- Row 4 -->
+                    <div class="grid grid-cols-4 items-center p-3.5 hover:bg-slate-50/50">
+                        <div class="font-semibold text-slate-800">Advice / Duty / Regret</div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">must / should</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700">should</span></div>
+                        <div><span class="font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700">should have + V3</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Takeaway Box -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0 font-display font-bold text-lg">!</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                    <strong>Key Takeaway:</strong> Changing the modal verb (e.g., <em>will &rarr; might</em> or <em>would &rarr; could</em>) changes the <strong>nuance</strong> (certainty, ability, advice), but it does <strong>not</strong> change the Conditional Type!
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 12: INTERACTIVE ЄВІ-STYLE MINI-PRACTICE -->
+        <!-- ========================================================= -->
+        <section class="slide w-full h-full flex-col justify-center slide-scroll overflow-y-auto py-2" data-section="Practice Quiz" data-theme="violet">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-violet-600">Interactive Practice</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">ЄВІ-Style Mini-Quiz</h2>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div id="quiz-score" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">
+                        Score: 0 / 6
+                    </div>
+                    <button onclick="resetQuiz()" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm transition-all active:scale-95">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- Quiz cards are rendered dynamically by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="relative z-20 w-full px-4 sm:px-8 py-3 flex items-center justify-between">
+        <button id="prev-btn" onclick="prevSlide()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200/80 shadow-sm transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            <span>Previous</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-1.5" id="dot-indicators">
+            <!-- Dots rendered by JS -->
+        </div>
+
+        <button id="next-btn" onclick="nextSlide()" class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+            <span>Next</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </footer>
+
+    <!-- Slide Overview / Menu Drawer -->
+    <div id="drawer-overlay" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="slide-drawer" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white/95 backdrop-blur-xl shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-slate-200">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-display font-bold text-slate-900 text-base">Slide Overview</h3>
+            <button onclick="toggleDrawer()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1">
+            <!-- Slide links rendered by JS -->
+        </div>
+    </aside>
+
+    <script>
+        // ==========================================
+        // SLIDE DECK STATE & CONFIGURATION
+        // ==========================================
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const slideTitles = [
+            "1. Cover: Beyond IF & WILL",
+            "2. Quick Anchor: 4 Conditionals Map",
+            "3. Replacing IF: WHEN & UNLESS",
+            "4. Replacing IF: AS LONG AS & IN CASE",
+            "5. Replacing IF: EVEN IF, SUPPOSE, OTHERWISE",
+            "6. Replacing IF: Formal Inversion & WITHOUT",
+            "7. Summary Matrix: All IF Replacements",
+            "8. Replacing WILL (1st Conditional)",
+            "9. Replacing WOULD (2nd Conditional)",
+            "10. Replacing WOULD HAVE (3rd Conditional)",
+            "11. Visual Schema: Modal Replacement Scale",
+            "12. Interactive ЄВІ-Style Mini-Practice"
+        ];
+
+        // Theme gradients for background orbs
+        const themeGradients = {
+            indigo: [
+                'linear-gradient(135deg, #a5b4fc, #ddd6fe, #99f6e4)',
+                'linear-gradient(45deg, #99f6e4, #bae6fd, #c7d2fe)'
+            ],
+            teal: [
+                'linear-gradient(135deg, #5eead4, #a7f3d0, #bae6fd)',
+                'linear-gradient(45deg, #67e8f9, #99f6e4, #d1fae5)'
+            ],
+            blue: [
+                'linear-gradient(135deg, #93c5fd, #a5b4fc, #bae6fd)',
+                'linear-gradient(45deg, #c7d2fe, #7dd3fc, #93c5fd)'
+            ],
+            rose: [
+                'linear-gradient(135deg, #fda4af, #f9a8d4, #fbcfe8)',
+                'linear-gradient(45deg, #fecdd3, #f5d0fe, #fda4af)'
+            ],
+            amber: [
+                'linear-gradient(135deg, #fcd34d, #fdba74, #fef08a)',
+                'linear-gradient(45deg, #fed7aa, #fde68a, #fca5a5)'
+            ],
+            violet: [
+                'linear-gradient(135deg, #c4b5fd, #e9d5ff, #a5b4fc)',
+                'linear-gradient(45deg, #f0abfc, #c4b5fd, #99f6e4)'
+            ]
+        };
+
+        // ==========================================
+        // NAVIGATION FUNCTIONS
+        // ==========================================
+        function updateUI() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update progress bar & counter
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+            // Update section badge
+            const activeSection = slides[currentSlide].getAttribute('data-section');
+            document.getElementById('section-badge').textContent = activeSection;
+
+            // Update background orb themes
+            const theme = slides[currentSlide].getAttribute('data-theme') || 'indigo';
+            document.getElementById('orb-1').style.background = themeGradients[theme][0];
+            document.getElementById('orb-2').style.background = themeGradients[theme][1];
+
+            // Update Prev / Next buttons
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+
+            // Update dot indicators
+            renderDots();
+            renderDrawerList();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateUI();
+                closeDrawer();
+            }
+        }
+
+        // Render bottom dots
+        function renderDots() {
+            const container = document.getElementById('dot-indicators');
+            container.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `h-2 rounded-full transition-all duration-300 ${
+                    i === currentSlide ? 'w-6 bg-slate-800' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`;
+                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                dot.onclick = () => goToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        // Drawer controls
+        function toggleDrawer() {
+            const drawer = document.getElementById('slide-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                closeDrawer();
+            } else {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            }
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('slide-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        function renderDrawerList() {
+            const list = document.getElementById('drawer-list');
+            list.innerHTML = '';
+            slideTitles.forEach((title, idx) => {
+                const btn = document.createElement('button');
+                const isActive = idx === currentSlide;
+                btn.className = `w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                    isActive
+                        ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-100'
+                        : 'text-slate-600 hover:bg-slate-50'
+                }`;
+                btn.textContent = title;
+                btn.onclick = () => goToSlide(idx);
+                list.appendChild(btn);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        // Touch swipe support for mobile/tablet
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // ==========================================
+        // SLIDE 12: INTERACTIVE ЄВІ QUIZ LOGIC
+        // ==========================================
+        const quizData = [
+            {
+                q: "___ we protect local forests, many wildlife species will disappear.",
+                options: ["If", "Unless", "In case"],
+                correct: 1,
+                explanation: "'Unless' means 'if we do not'. It fits the positive verb 'protect'."
+            },
+            {
+                q: "Take a printed copy of your boarding pass ___ your phone runs out of battery.",
+                options: ["when", "unless", "in case"],
+                correct: 2,
+                explanation: "'In case' is used to prepare BEFORE a possible problem happens."
+            },
+            {
+                q: "___ the team checked the schedule earlier, they wouldn't have missed the train.",
+                options: ["Had", "Were", "Should"],
+                correct: 0,
+                explanation: "Type 3 Formal Inversion uses 'Had + Subject + V3'."
+            },
+            {
+                q: "If you want to improve your vocabulary, you ___ read articles every day.",
+                options: ["should", "would", "might have"],
+                correct: 0,
+                explanation: "In Type 1, 'should' replaces 'will' to give good advice."
+            },
+            {
+                q: "If public transport were free, more residents ___ leave their cars at home.",
+                options: ["can", "could", "will"],
+                correct: 1,
+                explanation: "In Type 2 (unreal present), 'could' replaces 'would' for ability/possibility."
+            },
+            {
+                q: "If he had applied for the internship, he ___ got the position, though competition was high.",
+                options: ["might have", "should have", "could"],
+                correct: 0,
+                explanation: "In Type 3, 'might have + V3' shows an uncertain past possibility."
+            }
+        ];
+
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            let score = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizData[idx].correct) score++;
+            });
+            document.getElementById('quiz-score').textContent = `Score: ${score} / ${quizData.length}`;
+
+            quizData.forEach((item, qIdx) => {
+                const answered = userAnswers[qIdx] !== null;
+                const isCorrect = userAnswers[qIdx] === item.correct;
+
+                const card = document.createElement('div');
+                card.className = `bg-white/85 backdrop-blur-md rounded-2xl p-3.5 border transition-all shadow-sm ${
+                    !answered ? 'border-slate-200/80' : isCorrect ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30'
+                }`;
+
+                let optionsHtml = item.options.map((opt, oIdx) => {
+                    let btnStyle = 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200';
+                    if (answered) {
+                        if (oIdx === item.correct) {
+                            btnStyle = 'bg-emerald-500 text-white border-emerald-500 font-bold';
+                        } else if (oIdx === userAnswers[qIdx] && oIdx !== item.correct) {
+                            btnStyle = 'bg-rose-500 text-white border-rose-500';
+                        } else {
+                            btnStyle = 'bg-slate-50 text-slate-400 border-slate-100 opacity-60';
+                        }
+                    }
+                    return `
+                        <button onclick="selectAnswer(${qIdx}, ${oIdx})" ${answered ? 'disabled' : ''}
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${btnStyle}">
+                            ${opt}
+                        </button>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="text-xs sm:text-sm font-medium text-slate-800 mb-2.5 leading-snug">
+                        <span class="font-bold text-violet-600 mr-1">${qIdx + 1}.</span> ${item.q}
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-1">
+                        ${optionsHtml}
+                    </div>
+                    ${answered ? `
+                        <div class="mt-2 text-[11px] leading-snug px-2.5 py-1.5 rounded-lg ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-rose-100/70 text-rose-900'}">
+                            <strong>${isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${item.explanation}
+                        </div>
+                    ` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== null) return;
+            userAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            renderQuiz();
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateUI();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
